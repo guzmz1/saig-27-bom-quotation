@@ -1,13 +1,16 @@
 function render(){
  clearTimeout(timer);$("#toast").textContent=""
- theme()
  $('nav').innerHTML=`<div class=brand>${ic('layers-fill')}点算 <b>PRO</b></div>
  ${btn('file-earmark-spreadsheet','报价工作台','go(false)','tab active hide')}
  ${btn('folder2-open','我的项目','library()','tab')}
  ${btn('clock-history','版本记录','versions()','tab')}
  <small class="push flex">${ic('shield-check')}<span id=save></span></small>
  ${btn('gear','','settings()','plain','偏好设置')}
- ${btn(document.body.classList.contains('dark')?'sun':'moon-stars','','toggleMode()','plain','切换深浅模式')}`
+ <div class="appearance" role="group" aria-label="外观模式">
+ <button type="button" data-theme="light" aria-label="浅色模式" title="浅色模式" onclick="setMode('light')">${ic('sun')}<span>浅色</span></button>
+ <button type="button" data-theme="dark" aria-label="深色模式" title="深色模式" onclick="setMode('dark')">${ic('moon-stars')}<span>深色</span></button>
+ </div>`
+ theme()
  $('main').innerHTML=`<div class="intro line"><div class=identity><div class=flex><h1>${esc(q.title)}</h1>${btn('pencil','','project()','plain','编辑项目')}</div><div class="flex mut">${ic('building')}${esc(q.client)} <span> / </span>${ic('calendar3')}${esc(q.date)}</div></div>
  <div class=actions>${btn('lightning-charge','查错演示','demo()') }${btn('box-arrow-in-down','导入','pick()') }${btn('download','导出报价','output()','primary')}</div></div>
  <div class=layout><section id=sheet>
@@ -81,7 +84,7 @@ function refresh(){
  }
  $('#chart').innerHTML='<h2>'+ic('pie-chart')+'区域费用占比</h2>'+(legend?`<div class="flex plot"><div class=donut style="background:conic-gradient(${segments.join(',')})"></div><div class=legend>${legend}</div></div>`:'<p>暂无有效金额</p>')
 }
-function toggleMode(){mode=document.body.classList.contains('dark')?'light':'dark';render()}
+function setMode(value){mode=value;theme();save()}
 function rowMenu(i){
  modal(esc(activeRows()[i][1]),btn('pencil','编辑明细','edit('+i+')','wide')+btn('copy','复制为新点位','duplicate('+i+')','wide')+btn('trash3','删除此行','removeRow('+i+')','wide danger'))
 }

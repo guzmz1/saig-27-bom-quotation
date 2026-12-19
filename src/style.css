@@ -41,3 +41,37 @@ dialog:has(.preview){width:min(1020px,96vw)}.preview{overflow:auto;background:wh
 @media(max-width:380px){nav .tab{padding:0 2px}.brand b,.tabs .tab svg{display:none}#summary .scene:after{background-position:center}.tools button{padding:8px 5px}.tabs .mini button{padding:6px}.scene .money{font-size:23px}}
 @media print{body{padding:0!important}#paper thead{display:table-header-group}#paper th{color:#153988;border-block:1px solid #2e50a0}#paper h1{font-size:20px}#paper td,#paper th{font-size:11px!important;overflow-wrap:anywhere}#paper h1,#paper p{color:black}#paper table{width:100%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+@media screen{
+ header{position:sticky;top:0;z-index:6}
+ html{scroll-padding-top:78px}
+ body{color-scheme:light}
+ body.dark{color-scheme:dark}
+ .appearance{display:flex;flex:none;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:3px;gap:2px}
+ .appearance button{gap:6px;background:none;color:var(--mut);border:none;padding:0 11px;height:32px;font-size:13px}
+ .appearance button[aria-pressed=true]{background:var(--card);color:var(--blue);font-weight:650;box-shadow:0 1px 4px #0a1b4226}
+ .appearance button:hover{color:var(--blue)}
+ .appearance button:focus-visible{outline:2px solid var(--blue)}
+ @media(max-width:1120px){
+ .appearance span{display:none}
+ .appearance button{width:39px;height:36px;padding:0}
+ }
+ @media(max-width:800px){
+ html{scroll-padding-top:65px}
+ .appearance{padding:2px}
+ .appearance button{width:38px;height:38px}
+ nav{gap:4px}
+ nav .plain{padding:5px}
+ nav .tab{padding:0 4px}
+ }
+ @media(max-width:405px){
+ .brand b{display:none}
+ nav .tab{padding:0 2px}
+ }
+ @media(max-width:354px){
+ nav .tab{font-size:12px}
+ .brand svg{display:none}
+ nav{gap:2px}
+ .appearance button{width:35px}
+ }
+}

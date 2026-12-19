@@ -17,7 +17,7 @@ function snapshot(label){let v=active().versions;v.unshift({label,time:stamp(),d
 function versions(){modal('版本记录','<p>每个项目保留最近 15 个快照，本次编辑还可撤销 40 步。</p>'+btn('plus-lg','保存当前快照','saveVersion()','wide primary')+active().versions.map((v,i)=>`<div class="line sep"><div>${esc(v.label)} · ¥${fmt(calc(v.data).total)}<br><small>${esc(v.time)}</small></div>${btn('arrow-counterclockwise','还原','restore('+i+')')}</div>`).join(''))}
 function saveVersion(){modal('保存版本',input('版本名称','报价 V'+(active().versions.length+1)),'保存',a=>{snapshot(a[0]);toast('已保存版本')})}
 function restore(i){let t=clone(active().versions[i].data);modal('还原报价','<p>将还原到 ¥'+fmt(calc(t).total)+'，还原前自动保存快照。</p>','还原',()=>{snapshot('还原前');change(()=>{q=t;query='';onlyBad=false;ref=false})})}
-function settings(){modal('偏好设置','<label>外观<select name=x>'+[['auto','跟随系统'],['light','浅色'],['dark','深色']].map(([k,t])=>`<option value="${k}" ${mode===k?'selected':''}>${t}</option>`).join('')+'</select></label><p>报价在当前浏览器本机保存。移动文件、更换浏览器或清理浏览器数据前，请先备份。</p>'+btn('download','备份全部项目','backup()','wide')+btn('upload','从备份追加项目','pick(true)','wide'),'应用',a=>{mode=a[0];render()})}
+function settings(){modal('偏好设置','<label>外观<select name=x>'+[['auto','跟随系统'],['light','浅色'],['dark','深色']].map(([k,t])=>`<option value="${k}" ${mode===k?'selected':''}>${t}</option>`).join('')+'</select></label><p>报价在当前浏览器本机保存。移动文件、更换浏览器或清理浏览器数据前，请先备份。</p>'+btn('download','备份全部项目','backup()','wide')+btn('upload','从备份追加项目','pick(true)','wide'),'应用',a=>setMode(a[0]))}
 function download(bytes,name,type='application/octet-stream'){
  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bytes],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),15000)
 }

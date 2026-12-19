@@ -23,7 +23,11 @@ async function start(){
  render()
 }
 os.onchange=()=>{if(mode==='auto')theme()}
-function theme(){document.body.classList.toggle('dark',mode==='dark'||mode==='auto'&&os.matches)}
+function theme(){
+ const dark=mode==='dark'||mode==='auto'&&os.matches
+ document.body.classList.toggle('dark',dark)
+ document.querySelectorAll('[data-theme]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.theme===(dark?'dark':'light'))))
+}
 function cache(){historyList.push(clone(q));if(historyList.length>40)historyList.shift();future=[];active().time=stamp()}
 function change(fn){cache();fn();render()}
 function travel(dir){let a=dir?future:historyList,b=dir?historyList:future;if(!a.length)return;b.push(q);q=a.pop();active().time=stamp();render()}

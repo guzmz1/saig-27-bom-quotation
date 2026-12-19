@@ -51,6 +51,40 @@ dialog:has(.preview){width:min(1020px,96vw)}.preview{overflow:auto;background:wh
 @media(max-width:380px){nav .tab{padding:0 2px}.brand b,.tabs .tab svg{display:none}#summary .scene:after{background-position:center}.tools button{padding:8px 5px}.tabs .mini button{padding:6px}.scene .money{font-size:23px}}
 @media print{body{padding:0!important}#paper thead{display:table-header-group}#paper th{color:#153988;border-block:1px solid #2e50a0}#paper h1{font-size:20px}#paper td,#paper th{font-size:11px!important;overflow-wrap:anywhere}#paper h1,#paper p{color:black}#paper table{width:100%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+@media screen{
+ header{position:sticky;top:0;z-index:6}
+ html{scroll-padding-top:78px}
+ body{color-scheme:light}
+ body.dark{color-scheme:dark}
+ .appearance{display:flex;flex:none;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:3px;gap:2px}
+ .appearance button{gap:6px;background:none;color:var(--mut);border:none;padding:0 11px;height:32px;font-size:13px}
+ .appearance button[aria-pressed=true]{background:var(--card);color:var(--blue);font-weight:650;box-shadow:0 1px 4px #0a1b4226}
+ .appearance button:hover{color:var(--blue)}
+ .appearance button:focus-visible{outline:2px solid var(--blue)}
+ @media(max-width:1120px){
+ .appearance span{display:none}
+ .appearance button{width:39px;height:36px;padding:0}
+ }
+ @media(max-width:800px){
+ html{scroll-padding-top:65px}
+ .appearance{padding:2px}
+ .appearance button{width:38px;height:38px}
+ nav{gap:4px}
+ nav .plain{padding:5px}
+ nav .tab{padding:0 4px}
+ }
+ @media(max-width:405px){
+ .brand b{display:none}
+ nav .tab{padding:0 2px}
+ }
+ @media(max-width:354px){
+ nav .tab{font-size:12px}
+ .brand svg{display:none}
+ nav{gap:2px}
+ .appearance button{width:35px}
+ }
+}
 </style><body><header><nav></nav></header><div id="dock"></div><main></main><input type=file hidden id=file accept=".xlsx,.csv,.json"><dialog></dialog><div id=toast role=status></div><div id=paper></div>
 
 <script>
@@ -5137,7 +5171,11 @@ async function start(){
  render()
 }
 os.onchange=()=>{if(mode==='auto')theme()}
-function theme(){document.body.classList.toggle('dark',mode==='dark'||mode==='auto'&&os.matches)}
+function theme(){
+ const dark=mode==='dark'||mode==='auto'&&os.matches
+ document.body.classList.toggle('dark',dark)
+ document.querySelectorAll('[data-theme]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.theme===(dark?'dark':'light'))))
+}
 function cache(){historyList.push(clone(q));if(historyList.length>40)historyList.shift();future=[];active().time=stamp()}
 function change(fn){cache();fn();render()}
 function travel(dir){let a=dir?future:historyList,b=dir?historyList:future;if(!a.length)return;b.push(q);q=a.pop();active().time=stamp();render()}
@@ -5205,14 +5243,17 @@ function fixAll(){
 ;
 function render(){
  clearTimeout(timer);$("#toast").textContent=""
- theme()
  $('nav').innerHTML=`<div class=brand>${ic('layers-fill')}点算 <b>PRO</b></div>
  ${btn('file-earmark-spreadsheet','报价工作台','go(false)','tab active hide')}
  ${btn('folder2-open','我的项目','library()','tab')}
  ${btn('clock-history','版本记录','versions()','tab')}
  <small class="push flex">${ic('shield-check')}<span id=save></span></small>
  ${btn('gear','','settings()','plain','偏好设置')}
- ${btn(document.body.classList.contains('dark')?'sun':'moon-stars','','toggleMode()','plain','切换深浅模式')}`
+ <div class="appearance" role="group" aria-label="外观模式">
+ <button type="button" data-theme="light" aria-label="浅色模式" title="浅色模式" onclick="setMode('light')">${ic('sun')}<span>浅色</span></button>
+ <button type="button" data-theme="dark" aria-label="深色模式" title="深色模式" onclick="setMode('dark')">${ic('moon-stars')}<span>深色</span></button>
+ </div>`
+ theme()
  $('main').innerHTML=`<div class="intro line"><div class=identity><div class=flex><h1>${esc(q.title)}</h1>${btn('pencil','','project()','plain','编辑项目')}</div><div class="flex mut">${ic('building')}${esc(q.client)} <span> / </span>${ic('calendar3')}${esc(q.date)}</div></div>
  <div class=actions>${btn('lightning-charge','查错演示','demo()') }${btn('box-arrow-in-down','导入','pick()') }${btn('download','导出报价','output()','primary')}</div></div>
  <div class=layout><section id=sheet>
@@ -5286,7 +5327,7 @@ function refresh(){
  }
  $('#chart').innerHTML='<h2>'+ic('pie-chart')+'区域费用占比</h2>'+(legend?`<div class="flex plot"><div class=donut style="background:conic-gradient(${segments.join(',')})"></div><div class=legend>${legend}</div></div>`:'<p>暂无有效金额</p>')
 }
-function toggleMode(){mode=document.body.classList.contains('dark')?'light':'dark';render()}
+function setMode(value){mode=value;theme();save()}
 function rowMenu(i){
  modal(esc(activeRows()[i][1]),btn('pencil','编辑明细','edit('+i+')','wide')+btn('copy','复制为新点位','duplicate('+i+')','wide')+btn('trash3','删除此行','removeRow('+i+')','wide danger'))
 }
@@ -5331,7 +5372,7 @@ function snapshot(label){let v=active().versions;v.unshift({label,time:stamp(),d
 function versions(){modal('版本记录','<p>每个项目保留最近 15 个快照，本次编辑还可撤销 40 步。</p>'+btn('plus-lg','保存当前快照','saveVersion()','wide primary')+active().versions.map((v,i)=>`<div class="line sep"><div>${esc(v.label)} · ¥${fmt(calc(v.data).total)}<br><small>${esc(v.time)}</small></div>${btn('arrow-counterclockwise','还原','restore('+i+')')}</div>`).join(''))}
 function saveVersion(){modal('保存版本',input('版本名称','报价 V'+(active().versions.length+1)),'保存',a=>{snapshot(a[0]);toast('已保存版本')})}
 function restore(i){let t=clone(active().versions[i].data);modal('还原报价','<p>将还原到 ¥'+fmt(calc(t).total)+'，还原前自动保存快照。</p>','还原',()=>{snapshot('还原前');change(()=>{q=t;query='';onlyBad=false;ref=false})})}
-function settings(){modal('偏好设置','<label>外观<select name=x>'+[['auto','跟随系统'],['light','浅色'],['dark','深色']].map(([k,t])=>`<option value="${k}" ${mode===k?'selected':''}>${t}</option>`).join('')+'</select></label><p>报价在当前浏览器本机保存。移动文件、更换浏览器或清理浏览器数据前，请先备份。</p>'+btn('download','备份全部项目','backup()','wide')+btn('upload','从备份追加项目','pick(true)','wide'),'应用',a=>{mode=a[0];render()})}
+function settings(){modal('偏好设置','<label>外观<select name=x>'+[['auto','跟随系统'],['light','浅色'],['dark','深色']].map(([k,t])=>`<option value="${k}" ${mode===k?'selected':''}>${t}</option>`).join('')+'</select></label><p>报价在当前浏览器本机保存。移动文件、更换浏览器或清理浏览器数据前，请先备份。</p>'+btn('download','备份全部项目','backup()','wide')+btn('upload','从备份追加项目','pick(true)','wide'),'应用',a=>setMode(a[0]))}
 function download(bytes,name,type='application/octet-stream'){
  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bytes],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),15000)
 }
