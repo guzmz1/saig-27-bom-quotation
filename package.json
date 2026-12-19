@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "bootstrap-icons": "^1.13.2",
+    "decimal.js": "^10.6.0",
+    "exceljs": "^4.4.0",
+    "nzh": "^1.0.14",
+    "papaparse": "^5.7.2"
+  }
+}

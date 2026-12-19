@@ -1,0 +1,16 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><title>点算 Pro｜第 27 题操作说明</title><style>@page{size:A4;margin:18mm}body{max-width:740px;margin:auto;color:#162942;font:15px/1.75 "Microsoft YaHei",sans-serif}h1{font-size:28px;margin:8px 0 14px;border-bottom:3px solid #2851dd;padding-bottom:12px}h2,strong{color:#244edf}h2{margin:18px 0 5px;font-size:18px}p{margin:5px 0}small{color:#526181}aside{background:#ecf1ff;padding:13px 16px;margin-top:13px}*{print-color-adjust:exact}</style>
+<small>SAIG 2026　　 订单 #27　　 T05 江岸区蜂鸟创意　　　 选手编号 ______________</small>
+<h1>点算 Pro　物料清单与报价自动核算</h1>
+<p>解压后使用 Chrome 或 Edge 打开 <b>index.html</b>，无需安装或联网。电脑可直接在表格改价，手机可从底栏跳转明细、核验和费用分布。右上角切换深浅色，在设置中可选跟随系统。</p>
+<h2>用独立清单查错</h2>
+<p>在“我的项目”新建报价，设置客户、报价单位和基准税率。在“点位与价格表”录入预期值，每种物料使用独立编号。新增时可同步到两表，后续修改各自独立。点击物料名编辑，点击行末按钮复制或删除。数字列支持回车换行、从表格粘贴矩形数据。</p>
+<p>“导入”支持首张表为标准明细的 XLSX 和 UTF-8 CSV。先选基准表，再选报价单。原单面积、小计、未税合计、税额、总额和大写在提供时才比对，也可从“原单核对”录入汇总值。</p>
+<h2>复算示例报价</h2>
+<p>按平方米计价时，小计为宽 × 高 × 数量 × 未税单价。其他单位按数量 × 单价。逐行四舍五入到分后求和，按未税合计计算税额，再四舍五入到分。示例税率可编辑。</p>
+<aside><strong>8 项物料</strong>　未税 ¥11,971.00　＋　6% 税额 ¥718.26　＝　含税 ¥12,689.26<br>人民币壹万贰仟陆佰捌拾玖元贰角陆分</aside>
+<h2>现场演示与修复</h2>
+<p>点“查错演示”新建独立项目。核验中心标出 A01 宽度、B01 单价、C01 数量、D01 漏项和原单大写五处差异。点 B01 可见单价 210 元与基准 120 元的差额，单独修正可减少未税费用 1,125 元。导师也可直接改报价表，基准保持不变。</p>
+<p>点“一键修复”预览总价变化，确认后按基准修正并同步已录入的原单核对值。重复、未知点位需人工处理。可撤销、重做，或在“版本记录”还原修复前快照。</p>
+<h2>导出和保存</h2>
+<p>支持带公式的 Excel、CSV、打印为 PDF 及核验报告。Excel 大写为导出时的快照。数据只在本机浏览器保存，更换设备或清理缓存前，从“我的项目”备份 JSON。请勿外传历史报价。</p>
+<small>示例数据为虚构，舞台配图由 AI 生成。开源组件及许可见 README.md 和离线文件。</small></html>
