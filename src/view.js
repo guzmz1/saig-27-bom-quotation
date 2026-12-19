@@ -25,6 +25,7 @@ function render(){
  <aside><section id=summary><div class=scene><div>含税总额 <small> / CNY</small></div><div class=money id=total></div><small id=upper></small></div>
  <div class=pad><div class=line><span class=mut>未税合计</span><b id=sum></b></div>
  <div class=line><span class=mut>税额</span><div class=flex><input id=rate aria-label="税率" inputmode=decimal value="${esc(q.rate)}" oninput="touch(this);q.rate=this.value;refresh()" onblur="this.dirty=false"> %　<b id=tax></b></div></div>
+ <button class=mlEntry onclick="showModel()"><span class=flex>${ic('cpu')}AI 单价分析</span><small id=modelCount></small>${ic('chevron-right')}</button>
  <div class="line sep"><small id=compare></small>${btn('pencil','原单核对','original()','plain')}</div></div></section>
  <section id=checks class=pad></section><section id=chart class=pad></section></aside></div>
  <footer>点算 Pro 2.0　 ·　 本机离线核算　 ·　 配图由 AI 生成</footer>`
@@ -71,6 +72,7 @@ function refresh(){
  $('#rate').classList.toggle('bad',c.issues.some(e=>e.k===10))
  $('#upper').textContent=c.upper
  $('#compare').textContent=c.issues.some(e=>e.k===11)?'原单存在差异':c.invalid?'等待有效数值':q.upper?'原单大写一致':'大写自动生成'
+ modelBadge()
  $('#quick').textContent='导出 ¥'+fmt(c.total)
  $('#checks').innerHTML=`<div class=line><h2>${ic('shield-check')}核验中心</h2><b class="${c.issues.length?'danger':'ok'}">${c.issues.length?c.issues.length+' 处待核对':'核验通过'}</b></div>`+
  (c.issues.length?`<div class=errorList>${c.issues.slice(0,60).map((e,n)=>btn('exclamation-triangle-fill','<span>'+esc(e.msg)+'</span>'+ic('chevron-right'),'detail('+n+')','bad err','查看差异 '+(n+1))).join('')}</div>`+(c.issues.some(e=>e.fix)?btn('magic','一键修复','fixAll()','wide primary'):'')

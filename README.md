@@ -24,3 +24,6 @@
 - [Papa Parse](https://github.com/mholt/PapaParse) MIT
 
 许可文本内嵌于 index.html 末尾。
+
+## 离线模型
+详见 [模型说明](model/README.md)。单价分析仅使用合成样本训练，模型不参与计价或自动修复。

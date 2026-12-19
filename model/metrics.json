@@ -1,0 +1,39 @@
+{
+  "source": "synthetic_only",
+  "seed": 271218,
+  "epochs": 60,
+  "selected_epoch": 43,
+  "selection": "min validation loss",
+  "split": {
+    "train": 10165,
+    "validation": 2110,
+    "test": 2125
+  },
+  "parameter_count": 315,
+  "labels": [
+    "偏低",
+    "常规",
+    "偏高"
+  ],
+  "validation_loss": 0.12290686211506352,
+  "test_loss": 0.13451099730191457,
+  "test_accuracy": 0.947764705882353,
+  "correct": 2014,
+  "confusion_rows_true": [
+    [
+      668,
+      37,
+      0
+    ],
+    [
+      24,
+      671,
+      22
+    ],
+    [
+      0,
+      28,
+      675
+    ]
+  ]
+}
